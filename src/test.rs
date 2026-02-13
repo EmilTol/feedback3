@@ -41,6 +41,61 @@ mod tests {
         assert_eq!(s.pop(), None);
     }
 
+    // Tester at peek på en tom stack giver None
+    #[test]
+    fn peek_on_empty_stack() {
+        // Opretter en ny tom stack
+        let s: Stack<i32> = Stack::new();
+
+        // Der er intet at kigge på
+        assert_eq!(s.peek(), None);
+    }
+
+    // Tester LIFO med 1, 2, 3
+    #[test]
+    fn lifo_push_1_2_3() {
+        // Opretter en tom stack
+        let mut s: Stack<i32> = Stack::new();
+
+        // Indsætter 1, 2, 3
+        s.push(1);
+        s.push(2);
+        s.push(3);
+
+        // Sidste ind, første ud
+        assert_eq!(s.pop(), Some(3));
+        assert_eq!(s.pop(), Some(2));
+        assert_eq!(s.pop(), Some(1));
+    }
+
+    // Tester at peek ikke fjerner elementet
+    #[test]
+    fn peek_does_not_remove_element() {
+        // Opretter en tom stack
+        let mut s: Stack<i32> = Stack::new();
+        s.push(42);
+
+        // Længden må ikke ændre sig efter peek
+        let len_before = s.data.len();
+        assert_eq!(s.peek(), Some(&42));
+        assert_eq!(s.data.len(), len_before);
+
+        // Elementet skal stadig kunne poppes bagefter
+        assert_eq!(s.pop(), Some(42));
+    }
+
+    // Tester at is_empty bliver false efter push
+    #[test]
+    fn is_empty_false_after_push() {
+        // Opretter en ny stack
+        let mut s: Stack<i32> = Stack::new();
+        assert!(s.is_empty());
+
+        // Efter push er den ikke tom længere
+        s.push(99);
+        assert!(!s.is_empty());
+    }
+
     // Tester at stacken også virker med String (generics)
     #[test]
     fn stack_works_with_strings() {
